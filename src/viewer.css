@@ -1,0 +1,21 @@
+body {
+  padding: 12px;
+  --td-viewer-surface: var(--vscode-editor-background);
+  --td-viewer-surface-panel: var(--vscode-sideBar-background);
+  --td-viewer-surface-badge: var(--vscode-badge-background);
+  --td-viewer-surface-tooltip: var(--vscode-editorHoverWidget-background);
+  --td-viewer-text: var(--vscode-editor-foreground);
+  --td-viewer-text-muted: var(--vscode-descriptionForeground);
+  --td-viewer-text-on-badge: var(--vscode-badge-foreground);
+  --td-viewer-border: var(--vscode-panel-border);
+  --td-viewer-icon: var(--vscode-icon-foreground);
+  --td-viewer-input-surface: var(--vscode-input-background);
+  --td-viewer-input-text: var(--vscode-input-foreground);
+  --td-viewer-input-placeholder: var(--vscode-input-placeholderForeground);
+  --td-viewer-focus-ring: var(--vscode-focusBorder);
+}
+
+[role="alert"] {
+  color: var(--vscode-errorForeground);
+  overflow-wrap: anywhere;
+}

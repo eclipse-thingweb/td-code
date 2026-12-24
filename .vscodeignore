@@ -6,5 +6,7 @@ src/**
 vsc-extension-quickstart.md
 **/tsconfig.json
 **/.eslintrc.json
+.prettierrc.json
+.prettierignore
 **/*.map
 **/*.ts
