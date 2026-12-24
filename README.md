@@ -1,10 +1,12 @@
 # TD-code
 
-TD-code is a simple vscode extension that adds W3C Thing Description JSONSchema and some code snippets for `td.json` and `td.jsonld` files.
+TD-code adds schema validation, completion and live previews for Web of Things Thing Descriptions (TDs) and Thing Models (TMs) in VS Code.
 
 ## Features
 
-For each file with `td.json` or `td.jsonld` extension you will get intellisense code completion base on a modified version of the JSONSchema provided in the [W3C Thing Description](https://www.w3.org/TR/wot-thing-description/#json-schema-for-validation) specification page. VSCode will also validate your Thing Description following the rules described in the schema.  
+Open a `.td.json`, `.td.jsonld`, `.tm.json` or `.tm.jsonld` file to see the bundled `@editdor/viewer` beside the editor. The preview follows the active TD or TM and updates as you type, before saving. Incomplete JSON shows an error until the next valid edit. To reopen a closed preview, switch to another editor and back.
+
+For each file with `td.json` or `td.jsonld` extension you will get intellisense code completion base on a modified version of the JSONSchema provided in the [W3C Thing Description](https://www.w3.org/TR/wot-thing-description/#json-schema-for-validation) specification page. VSCode will also validate your Thing Description following the rules described in the schema.
 
 For example, in this animation you can see the code completion in action:
 
@@ -16,14 +18,24 @@ TD-code provide also some useful code snippets to accelerate Thing Description s
 
 ## Release Notes
 
+### 0.6.0
+
+Live TD and TM previews with `@editdor/viewer`.
+
 ### 0.5.0
-Support for 1.1 TD version. 
+
+Support for 1.1 TD version.
+
 ### 0.4.0
+
 Experimental support for Thing Models
+
 ### 0.3.0
+
 Additional snippets for: events,properties,actions,securitySchema,and links
 
 ### 0.2.3
+
 Update release notes
 
 ### 0.2.2

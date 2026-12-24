@@ -13,18 +13,32 @@
  * SPDX-License-Identifier: EPL-2.0 OR W3C-20150513
  ********************************************************************************/
 
-import * as assert from 'assert';
+import * as assert from "assert";
 
-// You can import and use all API from the 'vscode' module
-// as well as import your extension to test it
-import * as vscode from 'vscode';
-// import * as myExtension from '../../extension';
+import { isThingDocument } from "../../extension";
 
-suite('Extension Test Suite', () => {
-	vscode.window.showInformationMessage('Start all tests.');
+suite("Viewer activation", () => {
+  test("accepts TD and TM documents in JSON and JSON-LD", () => {
+    for (const name of [
+      "lamp.td.json",
+      "lamp.td.jsonld",
+      "lamp.tm.json",
+      "lamp.tm.jsonld",
+      "LAMP.TD.JSON",
+    ]) {
+      assert.ok(isThingDocument(name), name);
+    }
+  });
 
-	test('Sample test', () => {
-		assert.equal(-1, [1, 2, 3].indexOf(5));
-		assert.equal(-1, [1, 2, 3].indexOf(0));
-	});
+  test("ignores unrelated documents and partial suffixes", () => {
+    for (const name of [
+      "lamp.json",
+      "lamp.jsonld",
+      "nottd.json",
+      "lamp.tm.json.bak",
+      "lamp.td.jsonc",
+    ]) {
+      assert.ok(!isThingDocument(name), name);
+    }
+  });
 });
