@@ -13,6 +13,13 @@
 		"Other"
 	],
 	"contributes": {
+		"iconThemes": [
+			{
+				"id": "wot-td-icons",
+				"label": "WoT Thing Description Icons",
+				"path": "./fileicons/wot-td-icon-theme.json"
+			}
+		],
 		"jsonValidation": [
 			{
 				"fileMatch": [

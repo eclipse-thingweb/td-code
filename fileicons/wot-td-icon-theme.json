@@ -1,10 +1,16 @@
 {
     "iconDefinitions": {
-        "_file_thing_descriptor":{
-            "iconPath": "./icons/td-dark.svg"
+        "_file_td": {
+            "iconPath": "./icons/td.svg"
+        },
+        "_file_tm": {
+            "iconPath": "./icons/tm.svg"
         }
     },
     "fileExtensions": {
-        "td.json": "_file_thing_descriptor"
+        "td.json": "_file_td",
+        "td.jsonld": "_file_td",
+        "tm.json": "_file_tm",
+        "tm.jsonld": "_file_tm"
     }
 }
