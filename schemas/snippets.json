@@ -6,7 +6,7 @@
         "description": "A basic Thing Description stub",
         "body": {
             "@context": [
-                "http://www.w3.org/ns/td"
+                "https://www.w3.org/2022/wot/td/v1.1"
             ],
             "@type": [
                 "Thing"
@@ -30,7 +30,7 @@
         "description": "A basic Thing Model",
         "body": {
             "@context": [
-                "http://www.w3.org/ns/td"
+                "https://www.w3.org/2022/wot/td/v1.1"
             ],
             "@type": [
                 "tm:ThingModel"

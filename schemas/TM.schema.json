@@ -1,9 +1,9 @@
 {
   "title": "Thing Model",
-  "version": "1.1-28-January-2022",
+  "version": "1.1-12-March-2025",
   "description": "JSON Schema for validating Thing Models. This is automatically generated from the WoT TD Schema.",
-  "$schema ": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://raw.githubusercontent.com/w3c/wot-thing-description/main/validation/tm-json-schema-validation.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://www.w3.org/2022/wot/tm-schema/v1.1",
   "definitions": {
     "anyUri": {
       "type": "string"
@@ -15,6 +15,11 @@
       "type": "object",
       "additionalProperties": {
         "type": "string"
+      },
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
       }
     },
     "title": {
@@ -24,6 +29,11 @@
       "type": "object",
       "additionalProperties": {
         "type": "string"
+      },
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
       }
     },
     "security": {
@@ -60,20 +70,26 @@
         "sse"
       ]
     },
-    "thing-context-w3c-uri": {
+    "thing-context-td-uri-v1": {
       "type": "string",
-      "enum": [
-        "https://www.w3.org/2019/wot/td/v1",
-        "http://www.w3.org/ns/td"
-      ]
+      "const": "https://www.w3.org/2019/wot/td/v1"
+    },
+    "thing-context-td-uri-v1.1": {
+      "type": "string",
+      "const": "https://www.w3.org/2022/wot/td/v1.1"
+    },
+    "thing-context-td-uri-temp": {
+      "type": "string",
+      "const": "http://www.w3.org/ns/td"
     },
     "thing-context": {
-      "oneOf": [
+      "anyOf": [
         {
+          "$comment": "New context URI with other vocabularies after it but not the old one",
           "type": "array",
           "items": [
             {
-              "$ref": "#/definitions/thing-context-w3c-uri"
+              "$ref": "#/definitions/thing-context-td-uri-v1.1"
             }
           ],
           "additionalItems": {
@@ -82,15 +98,79 @@
                 "$ref": "#/definitions/anyUri"
               },
               {
-                "type": "object"
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            ],
+            "not": {
+              "$ref": "#/definitions/thing-context-td-uri-v1"
+            }
+          }
+        },
+        {
+          "$comment": "Only the new context URI",
+          "$ref": "#/definitions/thing-context-td-uri-v1.1"
+        },
+        {
+          "$comment": "Old context URI, followed by the new one and possibly other vocabularies. minItems and contains are required since prefixItems does not say all items should be provided",
+          "type": "array",
+          "items": [
+            {
+              "$ref": "#/definitions/thing-context-td-uri-v1"
+            },
+            {
+              "$ref": "#/definitions/thing-context-td-uri-v1.1"
+            }
+          ],
+          "minItems": 2,
+          "additionalItems": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/anyUri"
+              },
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
               }
             ]
           }
         },
         {
-          "$ref": "#/definitions/thing-context-w3c-uri"
+          "$comment": "Old context URI, followed by possibly other vocabularies. minItems and contains are required since prefixItems does not say all items should be provided",
+          "type": "array",
+          "items": [
+            {
+              "$ref": "#/definitions/thing-context-td-uri-v1"
+            }
+          ],
+          "minItems": 1,
+          "additionalItems": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/anyUri"
+              },
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "$comment": "Only the old context URI",
+          "$ref": "#/definitions/thing-context-td-uri-v1"
         }
       ]
+    },
+    "bcp47_string": {
+      "type": "string",
+      "pattern": "^(((([A-Za-z]{2,3}(-([A-Za-z]{3}(-[A-Za-z]{3}){0,2}))?)|[A-Za-z]{4}|[A-Za-z]{5,8})(-([A-Za-z]{4}))?(-([A-Za-z]{2}|[0-9]{3}))?(-([A-Za-z0-9]{5,8}|[0-9][A-Za-z0-9]{3}))*(-([0-9A-WY-Za-wy-z](-[A-Za-z0-9]{2,8})+))*(-(x(-[A-Za-z0-9]{1,8})+))?)|(x(-[A-Za-z0-9]{1,8})+)|((en-GB-oed|i-ami|i-bnn|i-default|i-enochian|i-hak|i-klingon|i-lux|i-mingo|i-navajo|i-pwn|i-tao|i-tay|i-tsu|sgn-BE-FR|sgn-BE-NL|sgn-CH-DE)|(art-lojban|cel-gaulish|no-bok|no-nyn|zh-guoyu|zh-hakka|zh-min|zh-min-nan|zh-xiang)))$"
     },
     "type_declaration": {
       "oneOf": [
@@ -120,8 +200,7 @@
           ]
         },
         {
-          "type": "string",
-          "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+          "$ref": "#/definitions/placeholder-pattern"
         }
       ]
     },
@@ -149,8 +228,7 @@
               "type": "boolean"
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -160,8 +238,7 @@
               "type": "boolean"
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -175,9 +252,16 @@
           "type": "string"
         },
         "enum": {
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            {
+              "$ref": "#/definitions/placeholder-pattern"
+            }
+          ]
         },
         "format": {
           "type": "string"
@@ -213,8 +297,7 @@
               "minimum": 0
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -225,8 +308,7 @@
               "minimum": 0
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -236,8 +318,7 @@
               "type": "number"
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -247,8 +328,7 @@
               "type": "number"
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -265,8 +345,7 @@
               "minimum": 0
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -277,8 +356,7 @@
               "minimum": 0
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -291,13 +369,25 @@
           }
         },
         "required": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "$ref": "#/definitions/placeholder-pattern"
+            }
+          ]
         },
         "tm:ref": {
           "$ref": "#/definitions/tm_ref"
+        }
+      },
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
         }
       }
     },
@@ -328,8 +418,7 @@
           "exclusiveMinimum": 0
         },
         {
-          "type": "string",
-          "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+          "$ref": "#/definitions/placeholder-pattern"
         }
       ]
     },
@@ -338,6 +427,11 @@
       "properties": {
         "contentType": {
           "type": "string"
+        }
+      },
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
         }
       }
     },
@@ -382,7 +476,12 @@
           "$ref": "#/definitions/additionalResponsesDefinition"
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
+      }
     },
     "form_element_property": {
       "allOf": [
@@ -406,8 +505,7 @@
                   ]
                 },
                 {
-                  "type": "string",
-                  "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                  "$ref": "#/definitions/placeholder-pattern"
                 }
               ]
             },
@@ -425,11 +523,11 @@
                     ]
                   },
                   {
-                    "type": "string",
-                    "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                    "$ref": "#/definitions/placeholder-pattern"
                   }
                 ]
-              }
+              },
+              "minItems": 1
             }
           ]
         },
@@ -437,7 +535,12 @@
           "$ref": "#/definitions/tm_ref"
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
+      }
     },
     "form_element_action": {
       "allOf": [
@@ -460,8 +563,7 @@
                   ]
                 },
                 {
-                  "type": "string",
-                  "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                  "$ref": "#/definitions/placeholder-pattern"
                 }
               ]
             },
@@ -478,11 +580,11 @@
                     ]
                   },
                   {
-                    "type": "string",
-                    "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                    "$ref": "#/definitions/placeholder-pattern"
                   }
                 ]
-              }
+              },
+              "minItems": 1
             }
           ]
         },
@@ -490,7 +592,12 @@
           "$ref": "#/definitions/tm_ref"
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
+      }
     },
     "form_element_event": {
       "allOf": [
@@ -512,8 +619,7 @@
                   ]
                 },
                 {
-                  "type": "string",
-                  "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                  "$ref": "#/definitions/placeholder-pattern"
                 }
               ]
             },
@@ -529,11 +635,11 @@
                     ]
                   },
                   {
-                    "type": "string",
-                    "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                    "$ref": "#/definitions/placeholder-pattern"
                   }
                 ]
-              }
+              },
+              "minItems": 1
             }
           ]
         },
@@ -541,7 +647,12 @@
           "$ref": "#/definitions/tm_ref"
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
+      }
     },
     "form_element_root": {
       "allOf": [
@@ -570,8 +681,7 @@
                   ]
                 },
                 {
-                  "type": "string",
-                  "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                  "$ref": "#/definitions/placeholder-pattern"
                 }
               ]
             },
@@ -594,11 +704,11 @@
                     ]
                   },
                   {
-                    "type": "string",
-                    "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                    "$ref": "#/definitions/placeholder-pattern"
                   }
                 ]
-              }
+              },
+              "minItems": 1
             }
           ]
         },
@@ -606,7 +716,12 @@
           "$ref": "#/definitions/tm_ref"
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
+      }
     },
     "form": {
       "$comment": "This is NOT for validation purposes but for automatic generation of TS types. For more info, please see: https://github.com/w3c/wot-thing-description/pull/1319#issuecomment-994950057",
@@ -654,6 +769,11 @@
           "type": "object",
           "additionalProperties": {
             "$ref": "#/definitions/dataSchema"
+          },
+          "propertyNames": {
+            "not": {
+              "$ref": "#/definitions/placeholder-pattern"
+            }
           }
         },
         "observable": {
@@ -662,8 +782,7 @@
               "type": "boolean"
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -673,8 +792,7 @@
               "type": "boolean"
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -684,8 +802,7 @@
               "type": "boolean"
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -699,9 +816,16 @@
           "type": "string"
         },
         "enum": {
-          "type": "array",
-          "minItems": 1,
-          "uniqueItems": true
+          "anyOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            {
+              "$ref": "#/definitions/placeholder-pattern"
+            }
+          ]
         },
         "format": {
           "type": "string"
@@ -731,8 +855,7 @@
               "minimum": 0
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -743,8 +866,7 @@
               "minimum": 0
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -754,8 +876,7 @@
               "type": "number"
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -765,8 +886,7 @@
               "type": "number"
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -783,8 +903,7 @@
               "minimum": 0
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -795,8 +914,7 @@
               "minimum": 0
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -809,16 +927,28 @@
           }
         },
         "required": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "$ref": "#/definitions/placeholder-pattern"
+            }
+          ]
         },
         "tm:ref": {
           "$ref": "#/definitions/tm_ref"
         }
       },
       "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
+      },
       "defaultSnippets": [
         {
           "label": "New Property",
@@ -861,6 +991,11 @@
           "type": "object",
           "additionalProperties": {
             "$ref": "#/definitions/dataSchema"
+          },
+          "propertyNames": {
+            "not": {
+              "$ref": "#/definitions/placeholder-pattern"
+            }
           }
         },
         "input": {
@@ -875,8 +1010,7 @@
               "type": "boolean"
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -886,8 +1020,17 @@
               "type": "boolean"
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
+            }
+          ]
+        },
+        "synchronous": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -896,6 +1039,11 @@
         }
       },
       "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
+      },
       "defaultSnippets": [
         {
           "label": "New Action",
@@ -938,6 +1086,11 @@
           "type": "object",
           "additionalProperties": {
             "$ref": "#/definitions/dataSchema"
+          },
+          "propertyNames": {
+            "not": {
+              "$ref": "#/definitions/placeholder-pattern"
+            }
           }
         },
         "subscription": {
@@ -957,6 +1110,11 @@
         }
       },
       "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
+      },
       "defaultSnippets": [
         {
           "label": "New Event",
@@ -986,9 +1144,30 @@
         },
         "anchor": {
           "$ref": "#/definitions/anyUri"
+        },
+        "hreflang": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/bcp47_string"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/bcp47_string"
+              }
+            }
+          ]
+        },
+        "instanceName": {
+          "type": "string"
         }
       },
-      "additionalProperties": true
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
+      }
     },
     "link_element": {
       "allOf": [
@@ -1019,8 +1198,7 @@
                     ]
                   },
                   {
-                    "type": "string",
-                    "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                    "$ref": "#/definitions/placeholder-pattern"
                   }
                 ]
               }
@@ -1071,6 +1249,47 @@
         }
       ]
     },
+    "additionalSecurityScheme": {
+      "description": "Applies to additional SecuritySchemes not defined in the WoT TD specification.",
+      "$comment": "Additional SecuritySchemes should always be defined via a context extension, using a prefixed value for the scheme. This prefix (e.g. 'ace', see the example below) must contain at least one character in order to reference a valid JSON-LD context extension.",
+      "examples": [
+        {
+          "scheme": "ace:ACESecurityScheme",
+          "ace:as": "coaps://as.example.com/token",
+          "ace:audience": "coaps://rs.example.com",
+          "ace:scopes": [
+            "limited",
+            "special"
+          ],
+          "ace:cnonce": true
+        }
+      ],
+      "type": "object",
+      "properties": {
+        "@type": {
+          "$ref": "#/definitions/type_declaration"
+        },
+        "description": {
+          "$ref": "#/definitions/description"
+        },
+        "descriptions": {
+          "$ref": "#/definitions/descriptions"
+        },
+        "proxy": {
+          "$ref": "#/definitions/anyUri"
+        },
+        "scheme": {
+          "type": "string",
+          "pattern": ".+:.*"
+        }
+      },
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
+      }
+    },
     "noSecurityScheme": {
       "type": "object",
       "properties": {
@@ -1095,13 +1314,59 @@
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
         "tm:ref": {
           "$ref": "#/definitions/tm_ref"
+        }
+      },
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
+      }
+    },
+    "autoSecurityScheme": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "$ref": "#/definitions/type_declaration"
+        },
+        "description": {
+          "$ref": "#/definitions/description"
+        },
+        "descriptions": {
+          "$ref": "#/definitions/descriptions"
+        },
+        "proxy": {
+          "$ref": "#/definitions/anyUri"
+        },
+        "scheme": {
+          "type": "string",
+          "anyOf": [
+            {
+              "enum": [
+                "auto"
+              ]
+            },
+            {
+              "$ref": "#/definitions/placeholder-pattern"
+            }
+          ]
+        }
+      },
+      "not": {
+        "required": [
+          "name"
+        ]
+      },
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
         }
       }
     },
@@ -1131,8 +1396,7 @@
                   ]
                 },
                 {
-                  "type": "string",
-                  "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                  "$ref": "#/definitions/placeholder-pattern"
                 }
               ]
             },
@@ -1146,7 +1410,8 @@
             "tm:ref": {
               "$ref": "#/definitions/tm_ref"
             }
-          }
+          },
+          "additionalProperties": true
         },
         {
           "type": "object",
@@ -1172,8 +1437,7 @@
                   ]
                 },
                 {
-                  "type": "string",
-                  "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                  "$ref": "#/definitions/placeholder-pattern"
                 }
               ]
             },
@@ -1187,7 +1451,8 @@
             "tm:ref": {
               "$ref": "#/definitions/tm_ref"
             }
-          }
+          },
+          "additionalProperties": true
         }
       ]
     },
@@ -1215,8 +1480,7 @@
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -1228,12 +1492,12 @@
                 "header",
                 "query",
                 "body",
-                "cookie"
+                "cookie",
+                "auto"
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -1242,6 +1506,12 @@
         },
         "tm:ref": {
           "$ref": "#/definitions/tm_ref"
+        }
+      },
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
         }
       }
     },
@@ -1269,8 +1539,7 @@
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -1284,8 +1553,7 @@
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -1297,12 +1565,12 @@
                 "header",
                 "query",
                 "body",
-                "cookie"
+                "cookie",
+                "auto"
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -1311,6 +1579,12 @@
         },
         "tm:ref": {
           "$ref": "#/definitions/tm_ref"
+        }
+      },
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
         }
       }
     },
@@ -1338,8 +1612,7 @@
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -1351,12 +1624,13 @@
                 "header",
                 "query",
                 "body",
-                "cookie"
+                "cookie",
+                "uri",
+                "auto"
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -1365,6 +1639,12 @@
         },
         "tm:ref": {
           "$ref": "#/definitions/tm_ref"
+        }
+      },
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
         }
       }
     },
@@ -1392,8 +1672,7 @@
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -1414,12 +1693,12 @@
                 "header",
                 "query",
                 "body",
-                "cookie"
+                "cookie",
+                "auto"
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -1428,6 +1707,12 @@
         },
         "tm:ref": {
           "$ref": "#/definitions/tm_ref"
+        }
+      },
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
         }
       }
     },
@@ -1455,8 +1740,7 @@
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -1465,6 +1749,12 @@
         },
         "tm:ref": {
           "$ref": "#/definitions/tm_ref"
+        }
+      },
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
         }
       }
     },
@@ -1492,8 +1782,7 @@
               ]
             },
             {
-              "type": "string",
-              "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+              "$ref": "#/definitions/placeholder-pattern"
             }
           ]
         },
@@ -1530,13 +1819,11 @@
                 {
                   "enum": [
                     "code",
-                    "client",
-                    "device"
+                    "client"
                   ]
                 },
                 {
-                  "type": "string",
-                  "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+                  "$ref": "#/definitions/placeholder-pattern"
                 }
               ]
             }
@@ -1545,12 +1832,21 @@
         "tm:ref": {
           "$ref": "#/definitions/tm_ref"
         }
+      },
+      "additionalProperties": true,
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
       }
     },
     "securityScheme": {
       "anyOf": [
         {
           "$ref": "#/definitions/noSecurityScheme"
+        },
+        {
+          "$ref": "#/definitions/autoSecurityScheme"
         },
         {
           "$ref": "#/definitions/comboSecurityScheme"
@@ -1572,6 +1868,9 @@
         },
         {
           "$ref": "#/definitions/oAuth2SecurityScheme"
+        },
+        {
+          "$ref": "#/definitions/additionalSecurityScheme"
         }
       ],
       "defaultSnippets": [
@@ -1620,11 +1919,28 @@
         }
       ]
     },
-    "tm_required": {
+    "placeholder-pattern": {
+      "type": "string",
+      "pattern": "^.*[{]{2}[ -~]+[}]{2}.*$"
+    },
+    "tm_optional": {
       "type": "array",
       "items": {
-        "type": "string",
-        "format": "json-pointer"
+        "$comment": "this first checks for the general structure of /properties/myProp and then prohibits using / 3 times",
+        "allOf": [
+          {
+            "type": "string",
+            "pattern": "^((/properties/)|(/actions/)|(/events/))(([^/]))",
+            "$comment": "regex tests available at https://regex101.com/r/UgOzrJ/1"
+          },
+          {
+            "not": {
+              "type": "string",
+              "pattern": "(/)(.*/){2}",
+              "$comment": "regex tests available at https://regex101.com/r/r7vB0r/2"
+            }
+          }
+        ]
       }
     },
     "tm_ref": {
@@ -1647,18 +1963,33 @@
       "type": "object",
       "additionalProperties": {
         "$ref": "#/definitions/property_element"
+      },
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
       }
     },
     "actions": {
       "type": "object",
       "additionalProperties": {
         "$ref": "#/definitions/action_element"
+      },
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
       }
     },
     "events": {
       "type": "object",
       "additionalProperties": {
         "$ref": "#/definitions/event_element"
+      },
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
       }
     },
     "description": {
@@ -1668,12 +1999,35 @@
       "$ref": "#/definitions/descriptions"
     },
     "version": {
-      "type": "object",
-      "properties": {
-        "instance": {
-          "type": "string"
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "model": {
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "not": {
+              "$ref": "#/definitions/placeholder-pattern"
+            }
+          },
+          "not": {
+            "type": "object",
+            "properties": {
+              "instance": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "instance"
+            ]
+          }
+        },
+        {
+          "$ref": "#/definitions/placeholder-pattern"
         }
-      }
+      ]
     },
     "links": {
       "type": "array",
@@ -1703,6 +2057,11 @@
       "minProperties": 1,
       "additionalProperties": {
         "$ref": "#/definitions/securityScheme"
+      },
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
       }
     },
     "schemaDefinitions": {
@@ -1710,6 +2069,11 @@
       "minProperties": 1,
       "additionalProperties": {
         "$ref": "#/definitions/dataSchema"
+      },
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
       }
     },
     "support": {
@@ -1753,6 +2117,11 @@
       "type": "object",
       "additionalProperties": {
         "$ref": "#/definitions/dataSchema"
+      },
+      "propertyNames": {
+        "not": {
+          "$ref": "#/definitions/placeholder-pattern"
+        }
       }
     },
     "@type": {
@@ -1761,11 +2130,16 @@
     "@context": {
       "$ref": "#/definitions/thing-context"
     },
-    "tm:required": {
-      "$ref": "#/definitions/tm_required"
+    "tm:optional": {
+      "$ref": "#/definitions/tm_optional"
     }
   },
   "additionalProperties": true,
+  "propertyNames": {
+    "not": {
+      "$ref": "#/definitions/placeholder-pattern"
+    }
+  },
   "required": [
     "@context",
     "@type"
@@ -1776,7 +2150,7 @@
       "description": "A basic Thing Model",
       "body": {
         "@context": [
-          "http://www.w3.org/ns/td"
+          "https://www.w3.org/2022/wot/td/v1.1"
         ],
         "@type": [
           "tm:ThingModel"

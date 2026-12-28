@@ -1,8 +1,8 @@
 {
 	"name": "td-code",
 	"displayName": "td-code",
-	"description": "Editing Thing Descriptions inside vscode",
-	"version": "0.5.0",
+	"description": "Editing Thing Descriptions inside VS Code",
+	"version": "0.5.1",
 	"engines": {
 		"vscode": "^1.46.0"
 	},
@@ -32,39 +32,35 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/arces-wot/td-code.git"
+		"url": "https://github.com/eclipse-thingweb/td-code"
 	},
 	"bugs": {
-		"url": "https://github.com/arces-wot/td-code/issues",
-		"email": "cristiano.aguzzi@unibo.it"
+		"url": "https://github.com/eclipse-thingweb/td-code/issues"
 	},
 	"activationEvents": [
 		"onStartupFinished"
 	],
-	"publisher": "arces-wot",
+	"publisher": "thingweb",
 	"main": "./out/extension.js",
 	"scripts": {
 		"vscode:prepublish": "npm run compile",
 		"compile": "tsc -p ./",
-		"build:schemas": "cp node_modules/wot-thing-description/validation/td-json-schema-validation.json schemas/TD.schema.json  && cp node_modules/wot-thing-description/validation/tm-json-schema-validation.json schemas/TM.schema.json && node merge-snippets.js",
-		"lint": "eslint src --ext ts",
+		"build:schemas": "curl -sL https://raw.githubusercontent.com/w3c/wot-resources/main/td/v1.1/validation/td-json-schema-validation.json -o schemas/TD.schema.json && curl -sL https://raw.githubusercontent.com/w3c/wot-resources/main/td/v1.1/validation/tm-json-schema-validation.json -o schemas/TM.schema.json && node merge-snippets.js",
+		"lint": "eslint src",
 		"watch": "tsc -watch -p ./",
 		"pretest": "npm run compile && npm run lint",
 		"test": "node ./out/test/runTest.js"
 	},
 	"devDependencies": {
-		"@types/glob": "^7.1.1",
-		"@types/mocha": "^7.0.2",
-		"@types/node": "^13.11.0",
+		"@types/mocha": "^10.0.10",
+		"@types/node": "^22.0.0",
 		"@types/vscode": "^1.46.0",
-		"@typescript-eslint/eslint-plugin": "^5.14.0",
-		"@typescript-eslint/parser": "^5.14.0",
-		"eslint": "^8.11.0",
-		"glob": "^7.1.6",
-		"jsonpointer": "^5.0.0",
+		"@vscode/test-electron": "^4.0.0",
+		"eslint": "^9.0.0",
+		"glob": "^11.0.0",
+		"jsonpointer": "^5.0.1",
 		"mocha": "^11.1.0",
-		"typescript": "^4.9.5",
-		"vscode-test": "^1.3.0",
-		"wot-thing-description": "github:w3c/wot-thing-description#bafa33e47c84bb879e1f5a102649cc3bea1ec3ca"
+		"typescript": "^5.7.0",
+		"typescript-eslint": "^8.0.0"
 	}
 }
