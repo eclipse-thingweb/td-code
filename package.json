@@ -57,9 +57,9 @@
 		"@types/vscode": "^1.46.0",
 		"@vscode/test-electron": "^4.0.0",
 		"eslint": "^9.0.0",
-		"glob": "^11.0.0",
+		"glob": "^15.0.17",
 		"jsonpointer": "^5.0.1",
-		"mocha": "^11.1.0",
+		"mocha": "^12.0.3",
 		"typescript": "^5.7.0",
 		"typescript-eslint": "^8.0.0"
 	}
