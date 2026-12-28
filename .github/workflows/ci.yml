@@ -18,7 +18,18 @@ jobs:
       - run: npm ci
       - run: npm run lint
 
-  test:
+  unit-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run test:unit
+
+  integration-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
