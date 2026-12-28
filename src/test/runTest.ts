@@ -13,21 +13,21 @@
  * SPDX-License-Identifier: EPL-2.0 OR W3C-20150513
  ********************************************************************************/
 
-import * as path from 'path';
+import * as path from "path";
 
-import { downloadAndUnzipVSCode, runTests } from '@vscode/test-electron';
+import { downloadAndUnzipVSCode, runTests } from "@vscode/test-electron";
 
 async function main() {
-	try {
-		const vscodeExecutablePath = await downloadAndUnzipVSCode();
-		const extensionDevelopmentPath = path.resolve(__dirname, '../../');
-		const extensionTestsPath = path.resolve(__dirname, './suite/index');
+    try {
+        const vscodeExecutablePath = await downloadAndUnzipVSCode();
+        const extensionDevelopmentPath = path.resolve(__dirname, "../../");
+        const extensionTestsPath = path.resolve(__dirname, "./suite/index");
 
-		await runTests({ vscodeExecutablePath, extensionDevelopmentPath, extensionTestsPath });
-	} catch {
-		console.error('Failed to run tests');
-		process.exit(1);
-	}
+        await runTests({ vscodeExecutablePath, extensionDevelopmentPath, extensionTestsPath });
+    } catch {
+        console.error("Failed to run tests");
+        process.exit(1);
+    }
 }
 
 main();

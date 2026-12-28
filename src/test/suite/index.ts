@@ -13,33 +13,33 @@
  * SPDX-License-Identifier: EPL-2.0 OR W3C-20150513
  ********************************************************************************/
 
-import * as path from 'path';
-import Mocha from 'mocha';
-import { globSync } from 'glob';
+import * as path from "path";
+import Mocha from "mocha";
+import { globSync } from "glob";
 
 export function run(): Promise<void> {
-	const mocha = new Mocha({
-		ui: 'tdd',
-		color: true
-	});
+    const mocha = new Mocha({
+        ui: "tdd",
+        color: true,
+    });
 
-	const testsRoot = path.resolve(__dirname, '..');
-	const files = globSync('**/**.test.js', { cwd: testsRoot });
+    const testsRoot = path.resolve(__dirname, "..");
+    const files = globSync("**/**.test.js", { cwd: testsRoot });
 
-	files.forEach(f => mocha.addFile(path.resolve(testsRoot, f)));
+    files.forEach((f) => mocha.addFile(path.resolve(testsRoot, f)));
 
-	return new Promise((c, e) => {
-		try {
-			mocha.run((failures: number) => {
-				if (failures > 0) {
-					e(new Error(`${failures} tests failed.`));
-				} else {
-					c();
-				}
-			});
-		} catch (err) {
-			console.error(err);
-			e(err);
-		}
-	});
+    return new Promise((c, e) => {
+        try {
+            mocha.run((failures: number) => {
+                if (failures > 0) {
+                    e(new Error(`${failures} tests failed.`));
+                } else {
+                    c();
+                }
+            });
+        } catch (err) {
+            console.error(err);
+            e(err);
+        }
+    });
 }
